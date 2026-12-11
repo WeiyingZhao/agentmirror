@@ -37,7 +37,7 @@ c01  HTH{c01_…}
 ## Part 2 — What we built
 
 - **What we built:** AgentMirror turns our team's saved capture evidence into an offline judge's view. We record each captured flag once against its box, keep the original HAR byte-for-byte hashed, and the showcase card replays the numbered response that contained the marker plus a SHA-256 receipt check — a judge can pick the original file and see a match, or an edited copy and see a mismatch, fully offline. On stage we open the C01 card, show the IDOR response sequence, and run the receipt check. It also documents the boxes that stayed cold (C02/C06/C09/C10) honestly as recon-only.
-- **Build link:** see repo URL (private until 21:30)
+- **Build link:** https://github.com/WeiyingZhao/agentmirror (private until 21:30)
 - **Notes:** C01 flag is registered in `evidence/track3.db` and the exported team showcase (`submission/team-showcase.html`); screenshot in `evidence/screenshots/team-showcase.html.png`.
 
 ## Other boxes (state at hand-off)
