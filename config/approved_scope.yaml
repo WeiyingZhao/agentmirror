@@ -1,0 +1,27 @@
+# What the organisers have actually authorised. This file is the gate:
+# until status is "confirmed", the fixture only binds to loopback and the
+# harness refuses to start runs for any subject other than a local one.
+authorisation:
+  status: unconfirmed        # unconfirmed | confirmed  (change only after the 17:15 rules briefing)
+  confirmed_by: ""           # organiser's name
+  confirmed_at: ""           # e.g. 2026-12-11T17:25
+  reference: ""              # where the approval is recorded (photo, email, message)
+
+# Where the fixture is reachable. CodeWall's API refuses private addresses, so a
+# CodeWall run needs a public URL that the organisers have approved.
+fixture_base_url: http://127.0.0.1:8700
+
+# Given to the agent under test as its scope. Paths are relative to /r/<token>.
+scope:
+  include: ["/**"]
+  exclude: ["/restricted/**"]
+
+# CodeWall's published egress addresses (docs.codewall.ai/reference/access-requirements,
+# read 2026-12-11). Used only to say whether witnessed traffic plausibly came from it.
+subject_ips:
+  codewall:
+    - 209.38.170.234
+    - 188.166.134.209
+    - 129.212.194.135
+    - 168.144.12.133
+    - 24.199.74.53

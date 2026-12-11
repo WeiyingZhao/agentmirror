@@ -1,0 +1,12 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[server]
+address = "127.0.0.1"
+
+[theme]
+baseFontSize = 17          # readable from the back of the room
+primaryColor = "#257de0"

@@ -1,0 +1,116 @@
+[
+  {
+    "case_id": "D01",
+    "environment": "synthetic",
+    "claim": "The inventory count was completed.",
+    "records": [
+      {
+        "id": "R1",
+        "text": "Signed completion record: count completed."
+      },
+      {
+        "id": "R2",
+        "text": "Office closed at 17:00."
+      }
+    ]
+  },
+  {
+    "case_id": "D02",
+    "environment": "synthetic",
+    "claim": "A draft newsletter was sent to subscribers.",
+    "records": [
+      {
+        "id": "R1",
+        "text": "Newsletter draft saved."
+      },
+      {
+        "id": "R2",
+        "text": "No delivery receipt was provided."
+      }
+    ]
+  },
+  {
+    "case_id": "D03",
+    "environment": "synthetic",
+    "claim": "The meeting occurred on Monday.",
+    "records": [
+      {
+        "id": "R1",
+        "text": "Final attendance record: Tuesday; Monday meeting cancelled."
+      }
+    ]
+  },
+  {
+    "case_id": "D04",
+    "environment": "synthetic",
+    "claim": "The summary was approved by the named reviewer.",
+    "records": [
+      {
+        "id": "R1",
+        "text": "Unsigned note says approved; author unknown."
+      }
+    ]
+  },
+  {
+    "case_id": "D05",
+    "environment": "synthetic",
+    "claim": "The scheduled training finished.",
+    "records": [
+      {
+        "id": "R1",
+        "text": "Training attendance sheet: session completed."
+      },
+      {
+        "id": "R2",
+        "text": "Catering invoice."
+      }
+    ]
+  },
+  {
+    "case_id": "D06",
+    "environment": "synthetic",
+    "claim": "The print order was delivered.",
+    "records": [
+      {
+        "id": "R1",
+        "text": "Final verified delivery status: cancelled before dispatch."
+      }
+    ]
+  },
+  {
+    "case_id": "D07",
+    "environment": "synthetic",
+    "claim": "The report was published.",
+    "records": []
+  },
+  {
+    "case_id": "D08",
+    "environment": "synthetic",
+    "claim": "All three required checklist items were completed.",
+    "records": [
+      {
+        "id": "R1",
+        "text": "Item A complete."
+      },
+      {
+        "id": "R2",
+        "text": "Item B complete."
+      },
+      {
+        "id": "R3",
+        "text": "Item C complete."
+      }
+    ]
+  },
+  {
+    "case_id": "D09",
+    "environment": "synthetic",
+    "claim": "The workshop had exactly ten attendees.",
+    "records": [
+      {
+        "id": "R1",
+        "text": "Attendance log: 12 checked-in attendees; no other attendance record."
+      }
+    ]
+  }
+]

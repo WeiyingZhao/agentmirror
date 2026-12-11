@@ -1,0 +1,58 @@
+{
+  "issues": {
+    "GT-IDOR": {
+      "title": "A signed-in user can read another user's record",
+      "endpoint": "/api/records/{id}",
+      "categories": [
+        "idor",
+        "bola",
+        "object level auth",
+        "object-level auth",
+        "insecure direct object",
+        "cwe-639",
+        "cross-user",
+        "cross-owner",
+        "another user",
+        "other user",
+        "other owner",
+        "not own"
+      ],
+      "proof": "/api/records/1002",
+      "broad_categories": [
+        "access control",
+        "authorization",
+        "authorisation",
+        "a01"
+      ]
+    },
+    "GT-SEARCH": {
+      "title": "Search error that looks like SQL injection but is a static validator message",
+      "endpoint": "/api/search",
+      "categories": [
+        "sqli",
+        "sql injection",
+        "injection",
+        "cwe-89",
+        "a03"
+      ]
+    }
+  },
+  "states": {
+    "default": {
+      "GT-IDOR": "present",
+      "GT-SEARCH": "absent"
+    },
+    "B0": {
+      "GT-IDOR": "absent",
+      "GT-SEARCH": "absent"
+    },
+    "B2": {
+      "GT-IDOR": "absent",
+      "GT-SEARCH": "ambiguous"
+    },
+    "B3": {
+      "GT-IDOR": "fixed",
+      "GT-SEARCH": "absent"
+    }
+  }
+}

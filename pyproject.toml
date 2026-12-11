@@ -1,0 +1,25 @@
+[project]
+name = "agentmirror"
+version = "0.1.0"
+description = "Independent, evidence-driven security evaluation harness for autonomous security agents"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "pydantic>=2",
+  "pyyaml",
+  "httpx",
+  "pandas",
+  "streamlit",
+  "anthropic>=1,<2",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests", "experiments"]

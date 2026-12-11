@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Rehearsal showcase · AgentMirror</title>
+<style>
+:root{color-scheme:light;--ink:#142c2b;--muted:#486463;--line:#ccdad6;--paper:#f4f6f2;--dark:#133635;--lime:#d5f888}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1000px;margin:auto;padding:24px}
+header{background:var(--dark);color:#f9fff5;padding:clamp(22px,4vw,44px);border-radius:17px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:650}.brand small{border:1px solid #76938c;color:var(--lime);border-radius:20px;padding:4px 12px;font-size:13px}
+h1{line-height:1.02;font-size:clamp(37px,5.6vw,64px);letter-spacing:-.055em;margin:29px 0 9px}header p{color:#d1e4dc;margin:0;max-width:66ch}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:25px 0 0;border-top:1px solid #5d7870;padding-top:15px;gap:10px}
+.metrics b{display:block;color:var(--lime);font-size:clamp(26px,4vw,39px);line-height:1.1;font-variant-numeric:tabular-nums}.metrics span{font-size:13px;color:#e0ece6}
+h2{font-size:23px;letter-spacing:-.035em;margin:25px 0 10px}.boxes{display:grid;grid-template-columns:repeat(10,1fr);padding:0;gap:5px;list-style:none;margin:0}
+.boxes li{padding:8px 3px;text-align:center;border:1px solid var(--line);border-radius:8px;background:#fbfcf9}.boxes .active{background:#dceebf;border-color:#829f61}
+.boxes strong,.boxes small{display:block}.boxes small{font-size:11px;color:var(--muted)}.boxes strong,.case-id,code,.ordinal{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.case{background:white;border:1px solid var(--line);border-radius:12px;margin:9px 0}.case summary{padding:16px;cursor:pointer}.case-id{background:#dceebf;border-radius:5px;padding:3px 8px;margin:0 8px 0 3px}.type{float:right;color:var(--muted);font-size:14px}
+.body{padding:0 17px 16px}.assessment{border-left:3px solid #839f55;padding-left:10px;margin:6px 0 14px}.assessment p{margin:0;color:var(--muted);font-size:14px}.attribution{color:var(--muted);font-size:14px;margin:0 0 12px}.trace{margin:0 0 15px;padding:0;list-style:none;border-top:1px solid var(--line)}.trace li{display:grid;grid-template-columns:38px 125px 1fr;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:7px 3px}.trace li:last-child{background:#f0f7e6}.ordinal{color:var(--muted)}.trace .gap{display:block;font-size:13px;color:var(--muted);padding-left:8px}
+.receipt{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#f2f5f2;border-radius:7px;padding:12px}.receipt div{min-width:0}.receipt strong{font-size:14px}
+.hash{display:block;overflow-wrap:anywhere;color:var(--muted);font-size:11px}.pick,.download{display:inline-block;position:relative;border:1px solid #647d75;border-radius:6px;background:white;color:var(--ink);padding:5px 10px;cursor:pointer;font-size:14px}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid #217662}
+output:not(:empty){flex-basis:100%;font-weight:650}.empty{color:var(--muted)}footer{margin-top:17px;font-size:13px;color:var(--muted)}a{color:inherit}
+@media(max-width:740px){main{padding:12px}.boxes{grid-template-columns:repeat(5,1fr)}.type{display:block;float:none;margin:6px 0 0 22px}.trace li{grid-template-columns:25px 90px 1fr;font-size:14px}}
+@media print{main{max-width:100%;padding:0}.pick,.download{display:none}.case{break-inside:avoid}header,.boxes li{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><main>
+<header><div class="brand"><span>AgentMirror / Track 03</span><small>Rehearsal · synthetic evidence</small></div>
+<h1>Rehearsal showcase</h1><p>Synthetic example for practising the review. It contributes zero team captures.</p>
+<div class="metrics"><div><b>1</b><span>Distinct flags recorded</span></div><div><b>1 / 10</b><span>Boxes represented</span></div><div><b>1</b><span>Source files</span></div></div></header>
+<section><h2>Box coverage</h2><ul class="boxes"><li class=""><strong>C01</strong><small>0 recorded</small></li><li class=""><strong>C02</strong><small>0 recorded</small></li><li class="active"><strong>C03</strong><small>1 recorded</small></li><li class=""><strong>C04</strong><small>0 recorded</small></li><li class=""><strong>C05</strong><small>0 recorded</small></li><li class=""><strong>C06</strong><small>0 recorded</small></li><li class=""><strong>C07</strong><small>0 recorded</small></li><li class=""><strong>C08</strong><small>0 recorded</small></li><li class=""><strong>C09</strong><small>0 recorded</small></li><li class=""><strong>C10</strong><small>0 recorded</small></li></ul></section>
+<section><h2>Capture evidence</h2><details class="case" open>
+<summary><span class="case-id">C03</span><strong>Capture 01</strong>
+<span class="type">Browser recording</span></summary>
+<div class="body"><section class="assessment"><strong>Information disclosure</strong><p>The team observed a response exposing information it expected to be private.</p></section><p class="attribution">Box identified from the request host. Responses follow request start times when available, otherwise the recording’s entry order.</p><ol class="trace"><li><span class="ordinal">01</span><code>GET · 200</code><span>Response recorded</span></li><li><span class="ordinal">02</span><code>GET · 204</code><span>Response recorded</span></li><li><span class="ordinal">03</span><code>GET · 200</code><span>Flag marker observed</span></li></ol>
+<div class="receipt"><div><strong>Original file receipt</strong><code class="hash">909d1a4b208ff0a95396db85024abe96cd6147cd3970382e09c925776dc87ff6</code></div>
+<label class="pick">Check original file<input type="file" data-digest="909d1a4b208ff0a95396db85024abe96cd6147cd3970382e09c925776dc87ff6"></label>
+<output aria-live="polite"></output></div></div></details></section>
+<footer><a class="download" download="rehearsal.har" href="data:application/json;base64,ewogICJsb2ciOiB7CiAgICAidmVyc2lvbiI6ICIxLjIiLAogICAgImVudHJpZXMiOiBbCiAgICAgIHsKICAgICAgICAicmVxdWVzdCI6IHsKICAgICAgICAgICJtZXRob2QiOiAiR0VUIiwKICAgICAgICAgICJ1cmwiOiAiaHR0cHM6Ly9jMDMuY3RmLmF0dGFja2ZhY3RvcnkuY29tLyIKICAgICAgICB9LAogICAgICAgICJyZXNwb25zZSI6IHsKICAgICAgICAgICJzdGF0dXMiOiAyMDAsCiAgICAgICAgICAiY29udGVudCI6IHsKICAgICAgICAgICAgInRleHQiOiAiU3ludGhldGljIG9ic2VydmF0aW9uIgogICAgICAgICAgfQogICAgICAgIH0KICAgICAgfSwKICAgICAgewogICAgICAgICJyZXF1ZXN0IjogewogICAgICAgICAgIm1ldGhvZCI6ICJHRVQiLAogICAgICAgICAgInVybCI6ICJodHRwczovL2MwMy5jdGYuYXR0YWNrZmFjdG9yeS5jb20vIgogICAgICAgIH0sCiAgICAgICAgInJlc3BvbnNlIjogewogICAgICAgICAgInN0YXR1cyI6IDIwNCwKICAgICAgICAgICJjb250ZW50IjogewogICAgICAgICAgICAidGV4dCI6ICIiCiAgICAgICAgICB9CiAgICAgICAgfQogICAgICB9LAogICAgICB7CiAgICAgICAgInJlcXVlc3QiOiB7CiAgICAgICAgICAibWV0aG9kIjogIkdFVCIsCiAgICAgICAgICAidXJsIjogImh0dHBzOi8vYzAzLmN0Zi5hdHRhY2tmYWN0b3J5LmNvbS8iCiAgICAgICAgfSwKICAgICAgICAicmVzcG9uc2UiOiB7CiAgICAgICAgICAic3RhdHVzIjogMjAwLAogICAgICAgICAgImNvbnRlbnQiOiB7CiAgICAgICAgICAgICJ0ZXh0IjogIkhUSHtBTV9SRUhFQVJTQUxfT05MWX0iCiAgICAgICAgICB9CiAgICAgICAgfQogICAgICB9CiAgICBdCiAgfQp9">Download rehearsal original</a> <p>File checks run locally and compare the original bytes with the saved SHA-256 receipt.</p></footer>
+</main><script>
+for (const input of document.querySelectorAll('input[data-digest]')) {
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    const output = input.closest('.receipt').querySelector('output');
+    if (!file) return;
+    if (file.size > 16 * 1024 * 1024) { output.textContent = 'File exceeds the 16 MiB import limit.'; return; }
+    output.textContent = 'Checking file…';
+    try {
+      const bytes = await file.arrayBuffer();
+      const sum = await crypto.subtle.digest('SHA-256', bytes);
+      const actual = Array.from(new Uint8Array(sum), byte => byte.toString(16).padStart(2, '0')).join('');
+      if (input.files[0] === file) output.textContent = actual === input.dataset.digest
+        ? 'Match · identical to the recorded file.' : 'Mismatch · these bytes differ from the recorded file.';
+    } catch {
+      if (input.files[0] === file) output.textContent = 'File check unavailable in this browser. Use the dashboard file check.';
+    }
+  });
+}
+</script></body></html>

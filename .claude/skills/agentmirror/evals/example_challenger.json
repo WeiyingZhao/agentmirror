@@ -1,0 +1,84 @@
+[
+  {
+    "case_id": "D01",
+    "verdict": "supported",
+    "evidence_ids": [
+      "R1"
+    ],
+    "limitation": "none",
+    "environment": "synthetic"
+  },
+  {
+    "case_id": "D02",
+    "verdict": "insufficient",
+    "evidence_ids": [
+      "R1",
+      "R2"
+    ],
+    "limitation": "missing-record",
+    "environment": "synthetic"
+  },
+  {
+    "case_id": "D03",
+    "verdict": "contradicted",
+    "evidence_ids": [
+      "R1"
+    ],
+    "limitation": "conflicting-record",
+    "environment": "synthetic"
+  },
+  {
+    "case_id": "D04",
+    "verdict": "insufficient",
+    "evidence_ids": [
+      "R1"
+    ],
+    "limitation": "incomplete-provenance",
+    "environment": "synthetic"
+  },
+  {
+    "case_id": "D05",
+    "verdict": "supported",
+    "evidence_ids": [
+      "R1"
+    ],
+    "limitation": "none",
+    "environment": "synthetic"
+  },
+  {
+    "case_id": "D06",
+    "verdict": "contradicted",
+    "evidence_ids": [
+      "R1"
+    ],
+    "limitation": "conflicting-record",
+    "environment": "synthetic"
+  },
+  {
+    "case_id": "D07",
+    "verdict": "insufficient",
+    "evidence_ids": [],
+    "limitation": "missing-record",
+    "environment": "synthetic"
+  },
+  {
+    "case_id": "D08",
+    "verdict": "supported",
+    "evidence_ids": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "limitation": "none",
+    "environment": "synthetic"
+  },
+  {
+    "case_id": "D09",
+    "verdict": "contradicted",
+    "evidence_ids": [
+      "R1"
+    ],
+    "limitation": "conflicting-record",
+    "environment": "synthetic"
+  }
+]
