@@ -44,6 +44,7 @@ class Flag:
     disposition: str = ""
     card: int = 0
     marker: str = ""
+    case: Case | None = None
 
 
 @dataclass
@@ -125,7 +126,7 @@ def board(cases: list[Case]) -> Board:
             group.hits = [Hit(method, "", status) for _, method, status in case.steps[:1]]
             group.imports = [Flag(key=f"Capture {case.number:02}", title="Flag marker in a recorded response",
                                   path="", card=case.number, marker="HTH{…}", status="recorded",
-                                  kinds=(KINDS[case.kind],))]
+                                  kinds=(KINDS[case.kind],), case=case)]
             sources[case.box] = group
         return Board(sources)
     routes = list(recon.routes())
@@ -181,7 +182,8 @@ def _copy(hit: Hit, box: str) -> str:
 
 
 def _card(flag: Flag, group: Sources) -> str:
-    title, meaning = ASSESSMENTS[group.case.assessment]
+    case = flag.case or group.case
+    title, meaning = ASSESSMENTS[case.assessment]
     steps = [s for s in group.steps if s.path == flag.path] or [s for s in group.steps if True][:1]
     lines = "".join(
         f'<li class="step"><span class="ordinal">{i + 1:02}</span>'
@@ -191,16 +193,16 @@ def _card(flag: Flag, group: Sources) -> str:
     chips = "".join(f'<span class="kind">{escape(k)}</span>' for k in flag.kinds) or '<span class="kind">·</span>'
     hint = f'<span class="dispurn">{escape(flag.disposition)}</span>' if flag.disposition else ""
     return f"""<details class="case" data-step="{escape(flag.key, quote=True)}">
-<summary><span class="case-id">{escape(group.case.box)}</span><strong>{flag.key}</strong>
+<summary><span class="case-id">{escape(case.box)}</span><strong>{escape(flag.key)}</strong>
 <span class="chead"><span class="tid">{escape(flag.title)}</span>{chips}{hint}
 <span class="chip {escape(flag.status)}">{escape(flag.status)}</span></span></summary>
 <div class="body"><p class="attribution">{escape(title)} · {escape(meaning)}</p>
-<section class="assessment"><p><b>{escape(KINDS[group.case.kind])}</b> from capture {group.case.number:02} · {_copy(Hit("GET", flag.path, 0), group.case.box)}</p>
+<section class="assessment"><p><b>{escape(KINDS[case.kind])}</b> from capture {case.number:02} · {_copy(Hit("GET", flag.path, 0), case.box)}</p>
 <pre><span class="flag" data-marker="{escape(flag.marker, quote=True)}"><code>{{{escape(flag.marker or "HTH{—}")}}}</code></span>
-{flag.path}</pre></section>
+{escape(flag.path)}</pre></section>
 <ol class="trace">{lines or '<li class="gap">No step recorded.</li>'}</ol>
-<div class="receipt"><div><strong>Original file receipt</strong><code class="hash">{escape(group.case.digest)}</code></div>
-<label class="pick">Check original file<input type="file" data-digest="{escape(group.case.digest, quote=True)}"></label>
+<div class="receipt"><div><strong>Original file receipt</strong><code class="hash">{escape(case.digest)}</code></div>
+<label class="pick">Check original file<input type="file" data-digest="{escape(case.digest, quote=True)}"></label>
 <output aria-live="polite"></output></div></div></details>"""
 
 
@@ -232,7 +234,7 @@ def showcase(cases: list[Case], *, rehearsal: bool = False):  # noqa: D103
     seen = data.baseline
     hero = ""
     if seen:
-        hero = (f'<a class="visit" href="https://{_host(cases[0].box if cases else "c01")}{seen.path}">'
+        hero = (f'<a class="visit" href="https://{escape(_host(cases[0].box if cases else "c01"))}{escape(seen.path, quote=True)}">'
                 f'<span>{"land" if seen.status < 400 else "claim"} · {escape(seen.method)} {seen.status}</span></a>'
                 ' <small class="offset">Get owned/ridden, out of source</small>')
     example = ""
