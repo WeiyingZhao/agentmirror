@@ -19,7 +19,7 @@ Capture clip: raw request and hit from tab B. Keep the flag masked on screen and
 
 ## What we built
 
-AgentMirror turns the team's saved capture evidence into an offline judge's view. It ties browser captures to in-scope responses, shows a redacted response sequence, and lets a reviewer compare an original file with its recorded SHA-256 receipt. Terminal captures use a team-assigned text receipt. The showcase distinguishes team evidence from rehearsal.
+AgentMirror turns our team's saved capture evidence into an offline judge's view. For browser recordings it attributes observed markers to an in-scope response, shows the response sequence, and lets a reviewer compare the original file with its SHA-256 receipt. Text receipts carry a team-assigned box label. The view contains redacted metadata.
 
 ## Private form
 
