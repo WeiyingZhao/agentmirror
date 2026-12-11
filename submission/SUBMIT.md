@@ -1,6 +1,6 @@
 # SUBMIT — Track 3 form values (final)
 
-Paste these into the Attack Factory private form before 21:30. Keep flags private until then.
+Paste these into the Attack Factory private form before 21:30. Flag values are masked here (`HTH{c01_…}`) because this repo is public; the exact literals live in the private form.
 
 ## Entry 1 — C01
 
