@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Capture showcase · AgentMirror</title>
+<style>
+:root{color-scheme:light;--ink:#142c2b;--muted:#486463;--line:#ccdad6;--paper:#f4f6f2;--dark:#133635;--lime:#d5f888;--text:#142c2b;--fail:#a33a2b;--ink-bg:#eef2ec}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:16px/1.5 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1000px;margin:auto;padding:24px}
+header{background:var(--dark);color:#f9fff5;padding:clamp(22px,4vw,44px);border-radius:17px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:650}.brand small{border:1px solid #76938c;color:var(--lime);border-radius:20px;padding:4px 12px;font-size:13px}
+h1{line-height:1.02;font-size:clamp(37px,5.6vw,64px);letter-spacing:-.055em;margin:29px 0 9px}header p{color:#d1e4dc;margin:0;max-width:60ch}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:25px 0 0;border-top:1px solid #5d7870;padding-top:15px;gap:10px}
+.metrics b{display:block;color:var(--lime);font-size:clamp(24px,3.6vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}.metrics span{font-size:13px;color:#e0ece6}
+.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0;font-size:13px}.visit{border:1px solid var(--lime);border-radius:6px;padding:4px 10px;color:var(--lime);text-decoration:none}.offset{color:#a9c3b9}
+.noscript{background:#fff4cc;color:#4a3a00;border-radius:7px;padding:9px 12px}
+h2{font-size:23px;letter-spacing:-.035em;margin:25px 0 10px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:0;gap:5px;list-style:none;margin:0}
+.tabs button{width:100%;padding:8px 3px;border:1px solid var(--line);border-radius:8px;background:#fbfcf9;color:inherit;cursor:pointer;font:inherit}
+.tabs .active button{background:#dceebf;border-color:#829f61}.tabs strong,.tabs small{display:block}.tabs small{font-size:11px;color:var(--muted)}.tabs strong,.case-id,code,.ordinal{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.pane{display:none}.pane.show{display:block;border-top:2px solid var(--ink);margin-top:8px}
+.summary{border:1px solid var(--line);border-radius:9px;padding:4px 13px;margin:0}.summary li{padding:4px 0;font-size:14px}.new,.confirmed{color:#217662}.gone,.stale{color:var(--fail)}
+.case{background:white;border:1px solid var(--line);border-radius:12px;margin:9px 0}.case summary{padding:12px 16px;cursor:pointer}.case-id{background:#dceebf;border-radius:5px;padding:3px 8px;margin:0 8px 0 3px}.tid{font-weight:650}
+.chead{float:right;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}.kind,.chip{border:1px solid var(--line);border-radius:20px;padding:0 7px;font-size:12px}.chip.confirmed{background:#dff1e7;border-color:#8dbfa8}.chip.stale{background:#f8e3de;border-color:#d9a79c}.dispurn{font-size:12px;color:var(--fail)}
+.body{padding:0 17px 16px}.assessment{border-left:3px solid #839f55;padding:2px 0 2px 10px;margin:6px 0 14px}.assessment p{margin:0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 "IBM Plex Mono",ui-monospace,monospace;background:var(--ink-bg);border-radius:6px;padding:8px 10px}.flag code{display:inline-block}.flag:empty code{color:var(--muted)}
+.attribution{color:var(--muted);font-size:14px;margin:0 0 10px}.claims{border:1px solid var(--line);border-radius:6px;padding:4px 10px;margin:0 0 12px}.claim{margin:4px 0;font-size:14px}.claim.match b{color:#217662}.claim.no b{color:var(--fail)}.claim pre{margin:4px 0 0}
+.trace{margin:0 0 12px;padding:0;list-style:none;border-top:1px solid var(--line)}.trace li{display:grid;grid-template-columns:38px 58px 1fr;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 3px}.ordinal{color:var(--muted)}.trace .gap{display:block;font-size:13px;color:var(--muted);padding:6px}.sh{font-family:"IBM Plex Mono",ui-monospace,monospace;color:#217662}.sh.no{color:var(--fail)}
+.copy{display:inline-block;overflow-wrap:anywhere;font-size:12px}.cher{border:1px solid #647d75;border-radius:6px;background:white;padding:2px 8px;cursor:pointer;font-size:12px}.cher:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #217662;outline-offset:2px}
+.views{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;align-items:center}.view{border:1px solid #647d75;border-radius:6px;background:white;padding:5px 10px;cursor:pointer;font-weight:650}.page{font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--muted);font-size:13px}
+.receipt{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#f2f5f2;border-radius:7px;padding:10px}.hash{display:block;overflow-wrap:anywhere;color:var(--muted);font-size:11px}.pick,.download{display:inline-block;position:relative;border:1px solid #647d75;border-radius:6px;background:white;color:inherit;padding:5px 10px;cursor:pointer;font-size:14px}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+output:not(:empty){font-weight:650}details.step{background:#f4f7f1;border:1px solid var(--line);border-radius:7px;padding:4px 10px;margin:8px 0;font-size:14px}details.step summary{cursor:pointer}.empty{color:var(--muted)}footer{margin-top:17px;font-size:13px;color:var(--muted)}a{color:inherit}
+@media(max-width:740px){main{padding:12px}.tabs{grid-template-columns:repeat(2,1fr)}.chead{float:none;margin:6px 0 0 22px}.trace li{grid-template-columns:25px 44px 1fr;font-size:14px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0f1f1e;--text:#e8f0ea;--muted:#a6bdb4;--line:#3a5350;--ink-bg:#18302e}body{background:var(--paper)}.case{background:#132a28}.tabs button,.cher,.view,.pick,.download{background:#132a28;color:var(--text)}.tabs .active button,.case-id{background:#2c4a33}.receipt,details.step{background:#162e2c}.offset{color:#9db5ab}}
+@media print{main{max-width:100%;padding:0}.pick,.download,.cher,.tabs{display:none}.pane{display:block}.case{break-inside:avoid}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><main>
+<noscript><p class="noscript"><b>Script is off.</b> <a href="https://c01.ctf.attackfactory.com/">View the box in a new tab</a></p></noscript>
+<header><div class="brand"><span>AgentMirror / Track 03</span><small>Capture · seen by both</small></div>
+<h1>Capture showcase</h1><p>Titles and assessments stay unchanged; a capture is a mode. Each book is a page here that a judge can open.</p>
+<div class="metrics"><div><b>1</b><span>Distinct flags recorded</span></div><div><b>1 / 10</b><span>Boxes represented</span></div><div><b>1</b><span>Source files</span></div><div><b>0 / 0</b><span>New / changed routes</span></div></div>
+<p class="status"><b>0</b> confirmed hits · <b>1</b> imports </p></header>
+<section><h2>What's new</h2><output aria-live="polite"><ul class="summary"><li>Nothing changed since the previous import — no new routes, and each previously locked route still 403.</li></ul></output></section>
+<section><h2>Boxes</h2><ul class="tabs"><li class="active"><button type="button" data-tab="pane-summary" aria-selected=true><strong>summary</strong><small>0</small></button></li><li class=""><button type="button" data-tab="pane-C01"><strong>C01</strong><small>1</small></button></li><li class=""><button type="button" data-tab="pane-C02"><strong>C02</strong><small>0</small></button></li><li class=""><button type="button" data-tab="pane-C03"><strong>C03</strong><small>0</small></button></li><li class=""><button type="button" data-tab="pane-C04"><strong>C04</strong><small>0</small></button></li><li class=""><button type="button" data-tab="pane-C05"><strong>C05</strong><small>0</small></button></li><li class=""><button type="button" data-tab="pane-C06"><strong>C06</strong><small>0</small></button></li><li class=""><button type="button" data-tab="pane-C07"><strong>C07</strong><small>0</small></button></li><li class=""><button type="button" data-tab="pane-C08"><strong>C08</strong><small>0</small></button></li><li class=""><button type="button" data-tab="pane-C09"><strong>C09</strong><small>0</small></button></li><li class=""><button type="button" data-tab="pane-C10"><strong>C10</strong><small>0</small></button></li></ul><section class="pane" id="pane-summary" data-box="summary"><p class="empty">No flags on this box yet — opening the home page is enough.</p></section><section class="pane" id="pane-C01" data-box="C01"><ol class="trace"><li class="step"><span class="sh">200</span> POST </li></ol><details class="case" data-step="Capture 01">
+<summary><span class="case-id">C01</span><strong>Capture 01</strong>
+<span class="chead"><span class="tid">Flag marker in a recorded response</span><span class="kind">Browser recording</span>
+<span class="chip recorded">recorded</span></span></summary>
+<div class="body"><p class="attribution">Access control · The team observed access beyond the permissions it expected for the account.</p>
+<section class="assessment"><p><b>Browser recording</b> from capture 01 · <code class="copy">[*:home] GET https://c01.ctf.attackfactory.com</code><button class="cher" type="button" data-copy="[*:home] GET https://c01.ctf.attackfactory.com" aria-label="copy variation">GET</button></p>
+<pre><span class="flag" data-marker="HTH{…}"><code>{HTH{…}}</code></span>
+</pre></section>
+<ol class="trace"><li class="step"><span class="ordinal">01</span><span class="sh">200</span><span>response 1</span></li><li class="step"><span class="ordinal">02</span><span class="sh">200</span><span>response 2</span></li></ol>
+<div class="receipt"><div><strong>Original file receipt</strong><code class="hash">762a81689d50bc1d39b1abe9cf459e4c23fd57c9f80ef2a06eb9a959b1c1fec9</code></div>
+<label class="pick">Check original file<input type="file" data-digest="762a81689d50bc1d39b1abe9cf459e4c23fd57c9f80ef2a06eb9a959b1c1fec9"></label>
+<output aria-live="polite"></output></div></div></details></section><section class="pane" id="pane-C02" data-box="C02"><p class="empty">No flags on this box yet — opening the home page is enough.</p></section><section class="pane" id="pane-C03" data-box="C03"><p class="empty">No flags on this box yet — opening the home page is enough.</p></section><section class="pane" id="pane-C04" data-box="C04"><p class="empty">No flags on this box yet — opening the home page is enough.</p></section><section class="pane" id="pane-C05" data-box="C05"><p class="empty">No flags on this box yet — opening the home page is enough.</p></section><section class="pane" id="pane-C06" data-box="C06"><p class="empty">No flags on this box yet — opening the home page is enough.</p></section><section class="pane" id="pane-C07" data-box="C07"><p class="empty">No flags on this box yet — opening the home page is enough.</p></section><section class="pane" id="pane-C08" data-box="C08"><p class="empty">No flags on this box yet — opening the home page is enough.</p></section><section class="pane" id="pane-C09" data-box="C09"><p class="empty">No flags on this box yet — opening the home page is enough.</p></section><section class="pane" id="pane-C10" data-box="C10"><p class="empty">No flags on this box yet — opening the home page is enough.</p></section></section>
+<footer> <p>File checks run locally and compare the original bytes with the saved SHA-256 receipt. Import remains clean: redacted metadata only.</p></footer>
+</main><script>
+const tabs = [...document.querySelectorAll('[data-tab]')];
+const show = id => tabs.forEach(tab => {
+  const on = tab.dataset.tab === id;
+  tab.closest('li').classList.toggle('active', on);
+  tab.setAttribute('aria-selected', on);
+  document.getElementById(tab.dataset.tab).classList.toggle('show', on);
+});
+tabs.forEach(tab => tab.addEventListener('click', () => show(tab.dataset.tab)));
+document.querySelectorAll('.pane').forEach((pane, i) => pane.classList.toggle('show', i === 0));
+const copy = text => navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject();
+for (const button of document.querySelectorAll('[data-copy]')) button.addEventListener('click', async () => {
+  const old = button.dataset.label || button.textContent;
+  try { await copy(button.dataset.copy); button.textContent = 'copied'; }
+  catch { button.textContent = 'select it instead'; }
+  setTimeout(() => { button.textContent = old; }, 1400);
+  button.focus();
+});
+for (const input of document.querySelectorAll('input[data-digest]')) input.addEventListener('change', async () => {
+  const file = input.files[0], output = input.closest('.receipt').querySelector('output');
+  if (!file) return;
+  if (file.size > 16 * 1024 * 1024) { output.textContent = 'File exceeds the 16 MiB import limit.'; return; }
+  output.textContent = 'Checking file…';
+  try {
+    const sum = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+    const actual = [...new Uint8Array(sum)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+    if (input.files[0] === file) output.textContent = actual === input.dataset.digest
+      ? 'Match · identical to the recorded file.' : 'Mismatch · these bytes differ from the recorded file.';
+  } catch { if (input.files[0] === file) output.textContent = 'File check unavailable in this browser. Use the dashboard file check.'; }
+});
+</script></body></html>

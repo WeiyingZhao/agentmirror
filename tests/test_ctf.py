@@ -123,7 +123,7 @@ def test_cli_lifecycle_and_explicit_export(tmp_path, capsys):
 
 def test_dashboard_records_and_checks_through_normal_entry(tmp_path, monkeypatch):
     monkeypatch.setenv("AGENTMIRROR_EVIDENCE", str(tmp_path))
-    app = AppTest.from_file(str(ROOT / "track3_dashboard.py")).run()
+    app = AppTest.from_file(str(ROOT / "dashboard.py")).run()
     assert "No team captures recorded" in app.get("iframe")[0].proto.srcdoc
     app.radio(key="ctf_mode").set_value("Rehearsal").run()
     assert "Rehearsal · synthetic evidence" in app.get("iframe")[0].proto.srcdoc
