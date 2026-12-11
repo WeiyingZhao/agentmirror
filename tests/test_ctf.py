@@ -91,10 +91,12 @@ def test_record_is_atomic_idempotent_and_secret_free(tmp_path):
     (case,) = cases(path)
     assert case.number == 1 and case.kind == "har" and case.assessment == "access"
     html = showcase([case])
-    for private in ("HTH{", "private-path", "private-query", "hidden-body", "X-Private", "header-only"):
+    assert b"HTH{" not in path.read_bytes()
+    for private in ("private-path", "private-query", "hidden-body", "X-Private", "header-only"):
         assert private.encode() not in path.read_bytes()
         assert private not in html
-    assert "Access control" in html and "Flag marker observed" in html and case.digest in html
+    assert "HTH{fixture-one}" not in html and "HTH{…}" in html
+    assert "Access control" in html and "response 1" in html and case.digest in html
     assert "rehearsal.har" not in html
 
 
@@ -124,7 +126,7 @@ def test_cli_lifecycle_and_explicit_export(tmp_path, capsys):
 def test_dashboard_records_and_checks_through_normal_entry(tmp_path, monkeypatch):
     monkeypatch.setenv("AGENTMIRROR_EVIDENCE", str(tmp_path))
     app = AppTest.from_file(str(ROOT / "dashboard.py")).run()
-    assert "No team captures recorded" in app.get("iframe")[0].proto.srcdoc
+    assert "No flags on this box yet" in app.get("iframe")[0].proto.srcdoc
     app.radio(key="ctf_mode").set_value("Rehearsal").run()
     assert "Rehearsal · synthetic evidence" in app.get("iframe")[0].proto.srcdoc
     assert not (tmp_path / "track3.db").exists()
@@ -137,7 +139,7 @@ def test_dashboard_records_and_checks_through_normal_entry(tmp_path, monkeypatch
     app.button[0].click().run()
     assert not app.exception
     report = app.get("iframe")[0].proto.srcdoc
-    assert "Flag marker observed" in report and "ui-fixture" not in report and "private-names" not in report
+    assert "response 1" in report and "ui-fixture" not in report and "private-names" not in report
     assert app.download_button[0].label == "Download offline showcase"
     check = "ctf_check_False_1"
     app.file_uploader(key=check).set_value(("original.har", data, "application/json")).run()
